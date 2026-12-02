@@ -3,7 +3,7 @@ import { Button, Text, TextInput, View } from 'react-native';
 import { IdentixiaFaceSdk } from '@identixia/facesdk';
 import { colors } from '../theme';
 
-const PLACEHOLDER = 'PASTE_YOUR_IDENTIXIA_FACE_LX_LICENSE_HERE';
+const PLACEHOLDER = 'PASTE_YOUR_IDENTIXIA_FACE_SDK_LICENSE_HERE';
 
 export default function SettingsScreen() {
   const [license, setLicense] = useState(PLACEHOLDER);

@@ -12,7 +12,7 @@ import SettingsScreen from './src/screens/SettingsScreen';
 
 const Tab = createBottomTabNavigator();
 
-const DEMO_LICENSE = 'PASTE_YOUR_IDENTIXIA_FACE_LX_LICENSE_HERE';
+const DEMO_LICENSE = 'PASTE_YOUR_IDENTIXIA_FACE_SDK_LICENSE_HERE';
 
 export default function App() {
   useEffect(() => {
