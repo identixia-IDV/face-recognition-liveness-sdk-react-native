@@ -1,40 +1,37 @@
 # Face SDK React Native demo (Android + iOS only)
 
-Tabs: **Overview / People / Identify / Lab / Settings**.
-
-This app targets **mobile only** (`android/` + `ios/`). There is no web or desktop host.
-
-## Binder
+Published binder only:
 
 ```json
-"@identixia/facesdk": "github:identixia-IDV/facesdk-react-native#v1.3.0-beta.4"
+"@identixia/facesdk": "github:identixia-IDV/facesdk-react-native#v1.3.0-beta.7"
 ```
 
-Natives resolve online:
-
-- Android: Maven `com.identixia:facesdk-bom:1.3.0` + `facesdk-engine`
-- iOS: SPM `facesdk-ios` **1.3.0** → `IdentixiaFaceEngine`
+Tabs: Overview / People / Identify / Lab / Settings (simple in-app tab bar — no `react-native-screens`).
 
 ## Prerequisites
 
 | Platform | Requirements |
 | --- | --- |
-| Both | Node 18+, physical device preferred |
-| Android | JDK 17, Android SDK, `minSdk 24`. GitHub Packages creds |
-| iOS | macOS + Xcode 15+, CocoaPods, **physical arm64**, iOS 15+ |
+| Both | **Node 18–22** (Node 24 breaks RN 0.76 codegen) |
+| Android | JDK 17, Android SDK, `minSdk 24`, `gpr.user` / `gpr.key` |
+| iOS | **macOS** + Xcode 15+, CocoaPods, **physical arm64**, iOS 15+ |
 
 ### GitHub Packages (Android)
 
-In `~/.gradle/gradle.properties`:
-
 ```properties
+# ~/.gradle/gradle.properties
 gpr.user=YOUR_GITHUB_USER
-gpr.key=ghp_…   # PAT with read:packages
+gpr.key=ghp_…   # read:packages
 ```
 
 ### License
 
-Paste a key for this app’s bundle / application id into `App.tsx` (`DEMO_LICENSE`), or use **Settings**. Email the machine code to [contact@identixia.com](mailto:contact@identixia.com).
+Uses the same ids and evaluation keys as the native demos:
+
+- Android application id: `com.identixia.facefullsdk`
+- iOS bundle id: `com.identixia.facefullsdk.app`
+
+Keys are in `App.tsx` (override in **Settings** if needed).
 
 ## Install
 
@@ -43,29 +40,40 @@ cd face-recognition-liveness-sdk-react-native
 npm install
 ```
 
+Allow `@identixia/facesdk` prepare (`bob build`) if your npm policy blocks install scripts.
+
+`android/gradle.properties` sets **`newArchEnabled=false`** (binder uses classic `NativeModules`).
+
 ## Run — Android
 
 ```bash
-npm start                 # Metro (separate terminal)
-npm run android           # or: npx react-native run-android
+# Terminal 1
+npm start
+
+# Terminal 2 — USB device needs port reverse for Metro
+adb reverse tcp:8081 tcp:8081
+npm run android
 ```
 
-Requires an emulator (API 24+) or a USB device with debugging enabled.
-
-## Run — iOS
-
-On a Mac:
+Release (embedded JS, no Metro):
 
 ```bash
-cd ios
-pod install
-cd ..
-# Link Face SDK SPM (IdentixiaFaceEngine) onto the app target:
-ruby node_modules/@identixia/facesdk/ios/Scripts/add_facesdk_ios_spm.rb ios
-npm start
-npm run ios -- --device   # physical arm64 device
-# or open Xcode:
-open ios/FaceSdkRnDemo.xcworkspace
+cd android
+./gradlew :app:assembleRelease -PreactNativeArchitectures=arm64-v8a
+adb install -r app/build/outputs/apk/release/app-release.apk
 ```
 
-Simulator is not supported for the Face SDK engine.
+Application id: `com.identixia.facefullsdk` (uninstall other demos that share this id before installing).
+
+## Run — iOS (Mac only)
+
+```bash
+cd ios && pod install && cd ..
+ruby node_modules/@identixia/facesdk/ios/Scripts/add_facesdk_ios_spm.rb ios
+npm start
+npm run ios -- --device
+```
+
+## Notes
+
+- Prefer a short clone path on Windows if you re-add native navigation packages (CMake path limits).

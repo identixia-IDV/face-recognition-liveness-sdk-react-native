@@ -1,40 +1,40 @@
-import React, { useState } from 'react';
-import { Button, ScrollView, Text, View } from 'react-native';
-import { IdentixiaFaceSdk } from '@identixia/facesdk';
-import { pickPhotoBase64 } from '../photo';
-import { colors } from '../theme';
+import React from 'react';
+
+import { useNav } from '../nav/Nav';
+import { ActionRow, Eyebrow } from '../ui/components';
+import { ScrollScreen } from '../ui/Screen';
+import AboutScreen from './AboutScreen';
+import ActiveLivenessScreen from './ActiveLivenessScreen';
+import AnalyzeScreen from './AnalyzeScreen';
+import CompareScreen from './CompareScreen';
+import FrameLabScreen from './FrameLabScreen';
+import IpCameraScreen from './IpCameraScreen';
+import LicenseScreen from './LicenseScreen';
+import LivenessScreen from './LivenessScreen';
+import TrackerScreen from './TrackerScreen';
 
 export default function LabScreen() {
-  const [output, setOutput] = useState('Detect / liveness on a still.');
+  const nav = useNav();
+  const push = (node: React.ReactNode) => () => nav.push(node);
 
   return (
-    <View style={{ flex: 1, backgroundColor: colors.canvas, padding: 20 }}>
-      <Text style={{ fontSize: 22, fontWeight: '600' }}>Lab</Text>
-      <View style={{ flexDirection: 'row', gap: 8, marginVertical: 12 }}>
-        <Button
-          title="Detect"
-          color={colors.brand}
-          onPress={async () => {
-            const b64 = await pickPhotoBase64();
-            if (!b64) return;
-            const faces = await IdentixiaFaceSdk.detect(b64, { wantPose: true, wantQuality: true });
-            setOutput(JSON.stringify(faces, null, 2));
-          }}
-        />
-        <Button
-          title="Liveness"
-          color={colors.brand}
-          onPress={async () => {
-            const b64 = await pickPhotoBase64();
-            if (!b64) return;
-            const r = await IdentixiaFaceSdk.checkLiveness(b64);
-            setOutput(JSON.stringify(r, null, 2));
-          }}
-        />
-      </View>
-      <ScrollView>
-        <Text selectable>{output}</Text>
-      </ScrollView>
-    </View>
+    <ScrollScreen eyebrow="Every entry point" title="SDK lab" subtitle="Each public call in the Identixia Face SDK, wired to a screen you can run.">
+      <Eyebrow text="Recognition" />
+      <ActionRow glyph="compare" title="Compare (1:1)" body="Two faces, one similarity score." onPress={push(<CompareScreen />)} />
+      <ActionRow glyph="analyze" title="Analyze attributes" body="Pose, age, gender, quality, liveness, landmarks." onPress={push(<AnalyzeScreen />)} />
+
+      <Eyebrow text="Liveness" />
+      <ActionRow glyph="liveness" title="Passive liveness" body="Single-frame spoof check with quality." onPress={push(<LivenessScreen />)} />
+      <ActionRow glyph="active" title="Active liveness" body="Challenge-response: blink, smile, turn." onPress={push(<ActiveLivenessScreen />)} />
+
+      <Eyebrow text="Live camera" />
+      <ActionRow glyph="tracker" title="Tracker" body="Multi-face tracking, naming and 1:N match on the stream." onPress={push(<TrackerScreen />)} />
+      <ActionRow glyph="ipcamera" title="IP camera" body="Run detection on JPEG snapshots from a network camera." onPress={push(<IpCameraScreen />)} />
+      <ActionRow glyph="frame" title="Frame operations" body="Detect, extract and template directly from a frame." onPress={push(<FrameLabScreen />)} />
+
+      <Eyebrow text="SDK" />
+      <ActionRow glyph="license" title="License" body="Capabilities, machine code and key." onPress={push(<LicenseScreen />)} />
+      <ActionRow glyph="about" title="About" body="SDK version, model and template format." onPress={push(<AboutScreen />)} />
+    </ScrollScreen>
   );
 }

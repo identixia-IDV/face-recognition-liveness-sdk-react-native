@@ -79,7 +79,8 @@ android {
 
     namespace "com.identixia.facesdk.demo"
     defaultConfig {
-        applicationId "com.identixia.facesdk.demo"
+        // Same application id as native Android demo (license-bound).
+        applicationId "com.identixia.facefullsdk"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
