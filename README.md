@@ -3,7 +3,7 @@
 Published binder only:
 
 ```json
-"@identixia/facesdk": "github:identixia-IDV/facesdk-react-native#v1.3.0-beta.7"
+"@identixia/facesdk": "github:identixia-IDV/facesdk-react-native#v1.3.0-beta.9"
 ```
 
 Tabs: Overview / People / Identify / Lab / Settings (simple in-app tab bar — no `react-native-screens`).
